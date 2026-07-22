@@ -1,0 +1,35 @@
+name: Build Mac App
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout del codice
+      uses: actions/checkout@v3
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Installa Librerie
+      run: |
+        python -m pip install --upgrade pip
+        pip install customtkinter pyinstaller
+
+    - name: Crea l'App con PyInstaller
+      run: |
+        # Se hai caricato favicon.icns, usa questo comando. Altrimenti togli --icon=favicon.icns
+        pyinstaller --windowed --onefile --icon=favicon.icns test.py
+
+    - name: Salva l'App finita
+      uses: actions/upload-artifact@v4
+      with:
+        name: ProjectFlow-Mac-App
+        path: dist/
